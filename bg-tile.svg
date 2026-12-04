@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <!-- mushroom -->
+  <g transform="translate(28 30) rotate(-10 32 34)">
+    <path d="M22 32 Q19 60 24 66 L40 66 Q45 60 42 32Z" fill="#f3e9d2"/>
+    <path d="M0 32 Q32 -24 64 32 Q32 42 0 32Z" fill="#e0457b"/>
+    <circle cx="20" cy="20" r="5" fill="#fff3d6"/><circle cx="38" cy="12" r="4" fill="#fff3d6"/><circle cx="47" cy="25" r="5" fill="#fff3d6"/><circle cx="30" cy="28" r="3" fill="#fff3d6"/>
+  </g>
+  <!-- golf flag + ball -->
+  <g transform="translate(190 28)">
+    <ellipse cx="34" cy="74" rx="38" ry="9" fill="#3fae63"/>
+    <ellipse cx="30" cy="74" rx="6" ry="2.2" fill="#0a2616"/>
+    <rect x="29" y="6" width="2.5" height="68" fill="#f6f4ea"/>
+    <path d="M31.5 6 L62 17 L31.5 28Z" fill="#ffd23f"/>
+    <circle cx="54" cy="70" r="5.5" fill="#ffffff"/>
+  </g>
+  <!-- palm tree -->
+  <g transform="translate(36 180)" fill="none" stroke-linecap="round">
+    <path d="M40 104 Q32 66 44 34" stroke="#c9975b" stroke-width="6"/>
+    <g stroke="#5fd08a" stroke-width="6">
+      <path d="M44 34 Q20 14 0 30"/><path d="M44 34 Q24 2 6 4"/><path d="M44 34 Q46 4 34 -8"/>
+      <path d="M44 34 Q66 4 84 8"/><path d="M44 34 Q72 18 90 36"/>
+    </g>
+  </g>
+  <!-- San Jacinto peak -->
+  <g transform="translate(180 196)">
+    <path d="M0 80 L28 34 L40 46 L62 4 L82 40 L94 30 L120 80Z" fill="#8f7bb8"/>
+    <path d="M62 4 L73 24 L66 20 L61 28 L55 19 L51 25Z" fill="#f6f4ea"/>
+    <path d="M28 34 L40 46 L34 52 L22 44Z" fill="#7a67a5"/>
+  </g>
+  <!-- small mushroom -->
+  <g transform="translate(140 130) rotate(14 18 20) scale(.6)">
+    <path d="M22 32 Q19 60 24 66 L40 66 Q45 60 42 32Z" fill="#f3e9d2"/>
+    <path d="M0 32 Q32 -24 64 32 Q32 42 0 32Z" fill="#ff9f1c"/>
+    <circle cx="20" cy="20" r="5" fill="#fff3d6"/><circle cx="40" cy="14" r="4" fill="#fff3d6"/><circle cx="46" cy="27" r="4" fill="#fff3d6"/>
+  </g>
+  <!-- stray golf ball -->
+  <circle cx="290" cy="160" r="7" fill="#ffffff"/><circle cx="288" cy="158" r="1" fill="#c9c9c9"/><circle cx="292" cy="161" r="1" fill="#c9c9c9"/><circle cx="289" cy="163" r="1" fill="#c9c9c9"/>
+</svg>

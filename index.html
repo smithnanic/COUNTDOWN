@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Countdown to Boys Golf Trip</title>
 <meta property="og:title" content="COUNTDOWN TO BOYS GOLF TRIP">
-<meta property="og:description" content="Ticking down to 9 PM PST. Pack your clubs.">
+<meta property="og:description" content="Ticking down to 9:30 PM PST. Pack your clubs.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛳</text></svg>">
 <style>
   :root {
@@ -21,9 +21,11 @@
     font-family: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
     color: var(--ball);
     background:
-      radial-gradient(ellipse 120% 60% at 50% 110%, var(--green) 0%, transparent 60%),
-      repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 60px, transparent 60px 120px),
+      url("bg-ridge.svg") repeat-x left bottom / 900px 260px,
+      linear-gradient(rgba(7,42,25,.5), rgba(7,42,25,.5)),
+      url("bg-tile.svg") repeat 0 0 / 320px 320px,
       linear-gradient(180deg, var(--rough), var(--fairway));
+    animation: drift 60s linear infinite;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -40,6 +42,7 @@
     text-transform: uppercase;
     color: var(--flag);
     text-wrap: balance;
+    text-shadow: 0 .06em .3em rgba(0,0,0,.7);
     margin-bottom: 5vmin;
   }
   .clock {
@@ -50,13 +53,13 @@
   }
   .unit { display: flex; flex-direction: column; align-items: center; }
   .num {
-    font-size: clamp(3.25rem, 21vmin, 13rem);
+    font-size: clamp(2.5rem, 15vmin, 13rem);
     font-weight: 800;
     line-height: .95;
     font-variant-numeric: tabular-nums;
     min-width: 2ch;
     padding: .08em .12em;
-    background: rgba(0,0,0,.28);
+    background: rgba(0,0,0,.6);
     border: 1px solid rgba(255,255,255,.12);
     border-radius: .1em;
     text-shadow: 0 .04em 0 rgba(0,0,0,.35);
@@ -69,19 +72,22 @@
     opacity: .75;
   }
   .sep {
-    font-size: clamp(2.5rem, 16vmin, 10rem);
+    font-size: clamp(1.75rem, 11vmin, 10rem);
     font-weight: 800;
     line-height: 1.15;
     color: var(--flag);
     animation: blink 1s steps(2, start) infinite;
   }
   @keyframes blink { to { visibility: hidden; } }
+  @keyframes drift { to { background-position: 900px bottom, 0 0, 320px 320px, 0 0; } }
   .when {
     margin-top: 5vmin;
     font-size: clamp(.8rem, 2.6vmin, 1.25rem);
     letter-spacing: .2em;
     text-transform: uppercase;
-    opacity: .7;
+    background: rgba(0,0,0,.5);
+    padding: .5em 1em;
+    border-radius: 99px;
   }
   .done .clock, .done .when { display: none; }
   .fore {
@@ -102,7 +108,7 @@
   .done .fore { display: block; }
   @keyframes pop { from { transform: scale(.4); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    .sep, .fore { animation: none; }
+    .sep, .fore, body { animation: none; }
   }
 </style>
 </head>
@@ -120,11 +126,11 @@
 
   <div class="fore">FORE!<small>The boys golf trip is on</small></div>
 
-  <p class="when">Thursday, Dec 3 · 9:00 PM PST</p>
+  <p class="when">Thursday, Dec 3 · 9:30 PM PST</p>
 
 <script>
-  // 9:00 PM PST (UTC-8) on Thursday, December 3, 2026
-  var TARGET = Date.parse("2026-12-03T21:00:00-08:00");
+  // 9:30 PM PST (UTC-8) on Thursday, December 3, 2026
+  var TARGET = Date.parse("2026-12-03T21:30:00-08:00");
 
   var h = document.getElementById("h"),
       m = document.getElementById("m"),
