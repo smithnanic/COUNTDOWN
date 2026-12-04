@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countdown to Boys Golf Trip</title>
+<meta property="og:title" content="COUNTDOWN TO BOYS GOLF TRIP">
+<meta property="og:description" content="Ticking down to 9 PM PST. Pack your clubs.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛳</text></svg>">
+<style>
+  :root {
+    --fairway: #0b3d24;
+    --rough: #072a19;
+    --green: #1f7a45;
+    --flag: #ffd23f;
+    --ball: #f6f4ea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ball);
+    background:
+      radial-gradient(ellipse 120% 60% at 50% 110%, var(--green) 0%, transparent 60%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 60px, transparent 60px 120px),
+      linear-gradient(180deg, var(--rough), var(--fairway));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6vmin 4vmin;
+    overflow: hidden;
+  }
+  .flag { font-size: clamp(2.5rem, 9vmin, 5rem); line-height: 1; margin-bottom: 2vmin; }
+  h1 {
+    font-size: clamp(1.5rem, 6.4vmin, 4rem);
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--flag);
+    text-wrap: balance;
+    margin-bottom: 5vmin;
+  }
+  .clock {
+    display: flex;
+    gap: clamp(.5rem, 2.5vmin, 1.75rem);
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .unit { display: flex; flex-direction: column; align-items: center; }
+  .num {
+    font-size: clamp(3.25rem, 21vmin, 13rem);
+    font-weight: 800;
+    line-height: .95;
+    font-variant-numeric: tabular-nums;
+    min-width: 2ch;
+    padding: .08em .12em;
+    background: rgba(0,0,0,.28);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: .1em;
+    text-shadow: 0 .04em 0 rgba(0,0,0,.35);
+  }
+  .label {
+    margin-top: 1.4vmin;
+    font-size: clamp(.7rem, 2.4vmin, 1.2rem);
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    opacity: .75;
+  }
+  .sep {
+    font-size: clamp(2.5rem, 16vmin, 10rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--flag);
+    animation: blink 1s steps(2, start) infinite;
+  }
+  @keyframes blink { to { visibility: hidden; } }
+  .when {
+    margin-top: 5vmin;
+    font-size: clamp(.8rem, 2.6vmin, 1.25rem);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    opacity: .7;
+  }
+  .done .clock, .done .when { display: none; }
+  .fore {
+    display: none;
+    font-size: clamp(3rem, 18vmin, 11rem);
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1;
+    animation: pop .6s cubic-bezier(.2, 1.6, .4, 1) both;
+  }
+  .fore small {
+    display: block;
+    margin-top: 3vmin;
+    font-size: .22em;
+    letter-spacing: .25em;
+    color: var(--flag);
+  }
+  .done .fore { display: block; }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .sep, .fore { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="flag" aria-hidden="true">⛳</div>
+  <h1>Countdown to Boys Golf Trip</h1>
+
+  <div class="clock" role="timer" aria-live="off">
+    <div class="unit"><div class="num" id="h">--</div><div class="label">Hours</div></div>
+    <div class="sep" aria-hidden="true">:</div>
+    <div class="unit"><div class="num" id="m">--</div><div class="label">Minutes</div></div>
+    <div class="sep" aria-hidden="true">:</div>
+    <div class="unit"><div class="num" id="s">--</div><div class="label">Seconds</div></div>
+  </div>
+
+  <div class="fore">FORE!<small>The boys golf trip is on</small></div>
+
+  <p class="when">Thursday, Dec 3 · 9:00 PM PST</p>
+
+<script>
+  // 9:00 PM PST (UTC-8) on Thursday, December 3, 2026
+  var TARGET = Date.parse("2026-12-03T21:00:00-08:00");
+
+  var h = document.getElementById("h"),
+      m = document.getElementById("m"),
+      s = document.getElementById("s");
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function tick() {
+    var left = TARGET - Date.now();
+    if (left <= 0) {
+      document.body.classList.add("done");
+      document.title = "FORE! Boys Golf Trip";
+      return;
+    }
+    var total = Math.ceil(left / 1000);
+    var hh = Math.floor(total / 3600),
+        mm = Math.floor((total % 3600) / 60),
+        ss = total % 60;
+    h.textContent = pad(hh);
+    m.textContent = pad(mm);
+    s.textContent = pad(ss);
+    document.title = pad(hh) + ":" + pad(mm) + ":" + pad(ss) + " · Boys Golf Trip";
+    // Re-sync to the wall clock each second so it never drifts
+    setTimeout(tick, left % 1000 || 1000);
+  }
+  tick();
+</script>
+</body>
+</html>
