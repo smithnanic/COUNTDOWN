@@ -31,7 +31,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 6vmin 4vmin;
+    padding: 6vmin 4vw;
     overflow: hidden;
   }
   .flag { font-size: clamp(2.5rem, 9vmin, 5rem); line-height: 1; margin-bottom: 2vmin; }
@@ -46,47 +46,51 @@
     margin-bottom: 5vmin;
   }
   .clock {
-    display: flex;
-    gap: clamp(.5rem, 2.5vmin, 1.75rem);
-    align-items: flex-start;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    column-gap: 2.5vw;
+    align-items: start;
+    width: min(92vw, 34rem);
   }
-  .unit { display: flex; flex-direction: column; align-items: center; }
+  .unit { display: flex; flex-direction: column; align-items: center; min-width: 0; }
   .num {
-    font-size: clamp(2.5rem, 15vmin, 13rem);
+    width: 100%;
+    font-size: min(14vw, 5.5rem);
     font-weight: 800;
-    line-height: .95;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
-    min-width: 2ch;
-    padding: .08em .12em;
+    padding: .3em 0 .28em;
     background: rgba(0,0,0,.6);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: .1em;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: .14em;
     text-shadow: 0 .04em 0 rgba(0,0,0,.35);
   }
   .label {
-    margin-top: 1.4vmin;
-    font-size: clamp(.7rem, 2.4vmin, 1.2rem);
-    letter-spacing: .3em;
+    margin-top: .7rem;
+    font-size: clamp(.7rem, 3vw, 1rem);
+    letter-spacing: .22em;
+    padding-left: .22em;
     text-transform: uppercase;
-    opacity: .75;
+    text-shadow: 0 1px 4px rgba(0,0,0,.9);
   }
   .sep {
-    font-size: clamp(1.75rem, 11vmin, 10rem);
+    font-size: min(11vw, 4.2rem);
     font-weight: 800;
-    line-height: 1.15;
+    line-height: 1;
+    padding-top: calc(min(14vw, 5.5rem) * .34);
     color: var(--flag);
     animation: blink 1s steps(2, start) infinite;
   }
   @keyframes blink { to { visibility: hidden; } }
   @keyframes drift { to { background-position: 900px bottom, 0 0, 320px 320px, 0 0; } }
   .when {
-    margin-top: 5vmin;
-    font-size: clamp(.8rem, 2.6vmin, 1.25rem);
-    letter-spacing: .2em;
+    margin-top: 1.75rem;
+    font-size: clamp(.68rem, 3.2vw, 1rem);
+    letter-spacing: .14em;
     text-transform: uppercase;
+    white-space: nowrap;
     background: rgba(0,0,0,.5);
-    padding: .5em 1em;
+    padding: .6em 1.2em;
     border-radius: 99px;
   }
   .done .clock, .done .when { display: none; }
